@@ -609,7 +609,7 @@ export default function Dashboard() {
             ) : (<>
               <div className="tscroll"><table>
                 <thead><tr>
-                  <th>Client</th><th>Symbol</th><th>Expiry</th><th>Quantity</th><th>Entry</th><th>LTP</th><th>Points</th>
+                  <th>Client</th><th>Symbol</th><th>Signal</th><th>Expiry</th><th>Quantity</th><th>Entry</th><th>LTP</th><th>Points</th>
                   <th className="num">Unrealised</th><th className="num">Combined P/L</th><th className="num">Combined %</th>
                 </tr></thead>
                 <tbody>
@@ -619,8 +619,9 @@ export default function Dashboard() {
                       <tr key={i}>
                         <td>{p.client}</td>
                         <td className="m">{p.underlying}-FUT</td>
+                        <td className={'m ' + (p.direction === 'SHORT' ? 'd' : 'u')}>{p.direction}</td>
                         <td className="m">{fmtDate(p.expiry)}</td>
-                        <td className="m">{(p.lots * (p.lot_size || 1)).toLocaleString('en-IN')}</td>
+                        <td className="m">{((p.direction === 'SHORT' ? -1 : 1) * p.lots * (p.lot_size || 1)).toLocaleString('en-IN')}</td>
                         <td className="m">{fmtNum(p.entry_price)}</td>
                         <td className="m">{fmtNum(p.ltp)}</td>
                         <td className={'m ' + (p.points >= 0 ? 'u' : 'd')}>{(p.points < 0 ? '' : '') + p.points.toFixed(1)}</td>
